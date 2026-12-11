@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Inbox } from "lucide-react";
+import { ArrowUpRight, Inbox } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FieldError } from "./action-form";
 
@@ -15,10 +15,10 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between", className)}>
+    <div className={cn("mb-7 flex flex-col gap-4 border-b-2 border-ink pb-6 sm:mb-8 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="min-w-0">
-        <h1 className="text-[1.375rem] font-bold sm:text-2xl">{title}</h1>
-        {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
+        <h1 className="text-4xl leading-[1.02] font-extrabold sm:text-5xl">{title}</h1>
+        {description && <p className="mt-2.5 max-w-2xl text-slate-500 sm:text-lg">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
     </div>
@@ -39,28 +39,26 @@ export function SectionHeading({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-6 flex items-end justify-between gap-4">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-t-2 border-ink pt-5">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-1.5 text-sm font-semibold text-brand-600">{eyebrow}</p>}
-        <h2 className="text-2xl font-bold sm:text-[1.75rem]">{title}</h2>
-        {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
+        {eyebrow && <p className="kicker mb-2">{eyebrow}</p>}
+        <h2 className="text-3xl leading-[1.05] font-extrabold sm:text-4xl">{title}</h2>
+        {description && <p className="mt-2 text-slate-500">{description}</p>}
       </div>
       {href && (
-        <Link href={href} className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-900">
-          {linkLabel} <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
-        </Link>
+        <Link href={href} className="btn btn-outline">{linkLabel} <ArrowUpRight className="size-4" /></Link>
       )}
     </div>
   );
 }
 
 const TONES = {
-  brand: "bg-brand-50 text-brand-700",
-  gold: "bg-gold-50 text-gold-700",
-  blue: "bg-sky-50 text-sky-700",
-  rose: "bg-rose-50 text-rose-600",
-  violet: "bg-violet-50 text-violet-700",
-  slate: "bg-slate-100 text-slate-600",
+  brand: "bg-brand-600 text-white",
+  gold: "bg-gold-400 text-ink",
+  blue: "bg-[#1f5f78] text-white",
+  rose: "bg-red-700 text-white",
+  violet: "bg-[#5b4b9a] text-white",
+  slate: "bg-ink/10 text-ink",
 } as const;
 
 /** Compact metric tile used on section pages. */
@@ -78,15 +76,13 @@ export function StatCard({
   hint?: React.ReactNode;
 }) {
   return (
-    <div className="card p-4 sm:p-5">
-      <div className="flex items-center gap-3">
-        <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl", TONES[tone])}>
-          <Icon className="size-[18px]" />
-        </span>
-        <p className="min-w-0 truncate text-sm font-medium text-slate-600">{label}</p>
+    <div className="card flex flex-col p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <p className="min-w-0 font-semibold text-slate-600">{label}</p>
+        <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full max-sm:hidden", TONES[tone])}><Icon className="size-[18px]" /></span>
       </div>
-      <p className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem]">{value}</p>
-      {hint && <p className="mt-0.5 truncate text-xs text-slate-500">{hint}</p>}
+      <p className="mt-auto pt-4 font-display text-4xl leading-none font-extrabold tracking-tight text-slate-900 sm:text-5xl">{value}</p>
+      {hint && <p className="mt-2 truncate text-sm text-slate-500">{hint}</p>}
     </div>
   );
 }
@@ -118,54 +114,30 @@ export function MetricCard({
 }) {
   const body = (
     <>
-      <div className="relative flex items-start gap-3 p-4 sm:p-5">
-        <span
-          className={cn(
-            "size-11 shrink-0 items-center justify-center rounded-xl",
-            featured ? "flex bg-white text-brand-700 shadow-sm" : "hidden border border-line bg-slate-50 text-slate-700 sm:flex",
-          )}
-        >
+      <div className="relative flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className={cn("font-bold", featured ? "text-white" : "text-slate-900")}>{title}</p>
+          {subtitle && <p className={cn("mt-0.5 text-sm", featured ? "text-white/70" : "text-slate-500 max-sm:hidden")}>{subtitle}</p>}
+        </div>
+        <span className={cn("size-11 shrink-0 items-center justify-center rounded-full", featured ? "flex bg-gold-400 text-ink" : "hidden bg-brand-50 text-brand-700 sm:flex")}>
           <Icon className="size-5" />
         </span>
-        <div className="min-w-0">
-          <p className={cn("truncate font-semibold", featured ? "text-white" : "text-slate-900")}>{title}</p>
-          {subtitle && <p className={cn("truncate text-xs", featured ? "text-brand-100" : "hidden text-slate-500 sm:block")}>{subtitle}</p>}
-        </div>
       </div>
-      <div className="relative flex flex-wrap items-center gap-2 px-4 pb-4 sm:px-5 sm:pb-5">
-        <p className={cn("font-display leading-none font-bold tracking-tight", featured ? "text-[2rem] text-white" : "text-[1.6rem] text-slate-900 sm:text-[2rem]")}>{value}</p>
-        {chip && (
-          <span
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
-              featured ? "bg-white/15 text-white ring-1 ring-white/30" : "bg-brand-50 text-brand-700",
-            )}
-          >
-            {chip}
-          </span>
-        )}
+      <p className={cn("relative mt-8 font-display leading-none font-extrabold tracking-tight", featured ? "text-6xl text-white sm:text-7xl" : "text-5xl text-slate-900 sm:text-6xl")}>{value}</p>
+      <div className="relative mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
+        {chip ? <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold", featured ? "bg-white/15 text-white" : "bg-brand-50 text-brand-700")}>{chip}</span> : <span />}
+        {href && <span className={cn("inline-flex items-center gap-1.5 text-sm font-bold", featured ? "text-white" : "text-slate-700")}><span className="max-sm:sr-only">{linkLabel}</span> <ArrowUpRight className="size-4 transition duration-300 group-hover:rotate-45" /></span>}
       </div>
-      {href && (
-        <div
-          className={cn(
-            "relative mt-auto flex items-center justify-between border-t px-4 py-3 text-sm font-medium sm:px-5",
-            featured ? "border-white/15 text-white" : "border-line text-slate-600 group-hover:text-slate-900",
-          )}
-        >
-          <span className="truncate">{linkLabel}</span>
-          <ArrowRight className="size-4 shrink-0 transition group-hover:translate-x-0.5" />
-        </div>
-      )}
     </>
   );
   const cls = cn(
-    "group relative flex flex-col overflow-hidden rounded-2xl",
-    featured ? "bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 text-white" : "border border-line bg-white",
-    href && !featured && "transition hover:border-slate-300",
+    "group relative flex min-h-48 flex-col overflow-hidden rounded-[1.75rem] p-5 sm:min-h-56 sm:p-6",
+    featured ? "bg-ink text-white" : "border border-line bg-white",
+    href && !featured && "transition duration-300 hover:border-ink/40",
     featured && "col-span-2 md:col-span-1",
     className,
   );
-  const deco = featured ? <span aria-hidden className="pattern-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(110deg,transparent_30%,black)]" /> : null;
+  const deco = featured ? <span aria-hidden className="u-shape pointer-events-none absolute top-0 right-1 h-24 w-19 bg-brand-600 sm:right-2 sm:h-25" /> : null;
   return href ? (
     <Link href={href} className={cls}>{deco}{body}</Link>
   ) : (
@@ -187,11 +159,11 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white px-6 py-12 text-center", className)}>
-      <div className="mb-3 flex size-12 items-center justify-center rounded-2xl border border-line bg-slate-50 text-slate-500">
+    <div className={cn("flex flex-col items-center justify-center rounded-[1.75rem] border border-dashed border-slate-300 bg-white/60 px-6 py-14 text-center", className)}>
+      <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-ink/5 text-slate-600">
         <Icon className="size-5" />
       </div>
-      <p className="font-display font-semibold text-slate-900">{title}</p>
+      <p className="font-display text-xl font-extrabold text-slate-900">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-slate-500">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -237,7 +209,7 @@ const STATUS_TONE: Record<string, [string, string]> = {
 
 export function Badge({ children, tone = "slate", className, dot = false }: { children: React.ReactNode; tone?: keyof typeof BADGE | string; className?: string; dot?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap", BADGE[tone] ?? BADGE.slate, className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap", className?.includes("bg-") ? undefined : BADGE[tone] ?? BADGE.slate, className)}>
       {dot && <span className={cn("size-1.5 rounded-full", DOT[tone] ?? DOT.slate)} />}
       {children}
     </span>
@@ -295,15 +267,15 @@ export function Card({
   return (
     <section className={cn("card", className)}>
       {title && (
-        <div className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
+        <div className="flex items-start justify-between gap-3 px-5 pt-5 sm:px-7 sm:pt-7">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold sm:text-[17px]">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+            <h2 className="text-xl font-extrabold sm:text-2xl">{title}</h2>
+            {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
           </div>
           {actions && <div className="shrink-0">{actions}</div>}
         </div>
       )}
-      <div className={cn("p-4 sm:p-5", bodyClassName)}>{children}</div>
+      <div className={cn("p-5 sm:p-7", bodyClassName)}>{children}</div>
     </section>
   );
 }
@@ -311,7 +283,7 @@ export function Card({
 /** Small pill link used in card headers ("View all ↗"). */
 export function CardLink({ href, children = "View all" }: { href: string; children?: React.ReactNode }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-900">
+    <Link href={href} className="inline-flex items-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-bold text-slate-800 transition hover:border-ink">
       {children} <ArrowUpRight className="size-3.5" />
     </Link>
   );

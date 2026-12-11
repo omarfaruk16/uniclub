@@ -44,7 +44,7 @@ export default async function ClubsPage({ searchParams }: { searchParams: SP }) 
   return (
     <>
       <PageBanner title="Explore Clubs" text="Find communities that match your interests, from coding and robotics to music, sport and social service." />
-      <div className="container-page pt-10">
+      <div className="container-page pt-12">
         <AdSlot placement="CLUBS" className="mb-6" />
         <Filters
           placeholder="Search clubs by name or interest…"
@@ -55,7 +55,7 @@ export default async function ClubsPage({ searchParams }: { searchParams: SP }) 
         />
         <p className="mb-4 text-sm text-slate-500">{total} {total === 1 ? "club" : "clubs"} found</p>
         {clubs.length ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {clubs.map((c) => (
               <ClubCard key={c.id} club={c} memberCount={c._count.memberships} membership={user ? mine.memberships.get(c.id) : undefined} />
             ))}

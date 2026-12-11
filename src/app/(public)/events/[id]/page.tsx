@@ -6,9 +6,9 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { ACTIVE_REGS, registrationState } from "@/lib/queries";
 import { EventRegisterButton } from "@/components/participation";
-import { Avatar, ClubLogo, Cover } from "@/components/visuals";
+import { Avatar, ClubLogo } from "@/components/visuals";
 import { Badge, StatusBadge } from "@/components/ui";
-import { eventPhase, formatDate, formatDateTime, formatTime } from "@/lib/utils";
+import { eventPhase, formatDate, formatDateTime, formatDay, formatMonth, formatTime } from "@/lib/utils";
 
 type P = { params: Promise<{ id: string }> };
 
@@ -56,47 +56,53 @@ export default async function EventDetailsPage({ params }: P) {
 
   return (
     <>
-      <Cover src={event.image} seed={event.title} category={event.category} className="h-64 sm:h-80" iconSize="size-32">
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-brand-950/10" />
-        <div className="container-page relative flex h-full flex-col justify-between py-5">
-          <Link href="/events" className="inline-flex items-center gap-1 self-start rounded-lg bg-white/15 px-3 py-1.5 text-sm text-white backdrop-blur hover:bg-white/25">
-            <ChevronLeft className="size-4" /> All events
-          </Link>
-          <div className="pb-2">
-            <div className="mb-3 flex flex-wrap gap-2">
-              <Badge tone="gold">{event.category}</Badge>
-              <StatusBadge status={phase} />
-              {event.membersOnly && <Badge tone="violet"><Lock className="size-3" /> Members only</Badge>}
-            </div>
-            <h1 className="max-w-3xl text-3xl font-bold text-white sm:text-4xl">{event.title}</h1>
-            <p className="mt-2 text-brand-100">
-              Organised by <Link href={`/clubs/${event.club.slug}`} className="font-semibold text-gold-300 hover:underline">{event.club.name}</Link>
-            </p>
+      <section className="relative overflow-hidden bg-ink text-white">
+        {event.image ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={event.image} alt="" className="absolute inset-0 size-full object-cover" /><div className="absolute inset-0 bg-ink/75" />
+          </>
+        ) : null}
+        <div className="pointer-events-none absolute top-0 right-[8%] hidden h-[80%] w-60 lg:block xl:w-72" aria-hidden>
+          <div className="u-shape flex size-full flex-col items-center justify-end bg-brand-600 pb-16">
+            <span className="font-display text-9xl leading-none font-extrabold">{formatDay(event.startAt)}</span>
+            <span className="mt-2 text-2xl font-bold">{formatMonth(event.startAt)}</span>
           </div>
+          <span className="absolute bottom-[4%] -left-[8%] size-14 rounded-full bg-gold-400" />
         </div>
-      </Cover>
+        <div className="container-page relative pt-32 pb-14 sm:pt-40 sm:pb-20">
+          <Link href="/events" className="inline-flex items-center gap-1 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline"><ChevronLeft className="size-4" /> All events</Link>
+          <div className="mt-8 mb-5 flex flex-wrap gap-2">
+            <Badge className="bg-gold-400 text-ink">{event.category}</Badge>
+            <StatusBadge status={phase} />
+            {event.membersOnly && <Badge className="bg-white text-ink"><Lock className="size-3" /> Members only</Badge>}
+          </div>
+          <h1 className="max-w-3xl text-5xl leading-[0.96] font-extrabold text-white sm:text-7xl">{event.title}</h1>
+          <p className="mt-6 text-lg text-white/85">Organised by <Link href={`/clubs/${event.club.slug}`} className="font-bold text-white underline underline-offset-4">{event.club.name}</Link></p>
+        </div>
+      </section>
 
-      <div className="container-page mt-10 grid gap-8 lg:grid-cols-[1fr_360px]">
-        <div className="space-y-8">
+      <div className="container-page mt-16 grid gap-12 lg:grid-cols-[1fr_380px]">
+        <div className="space-y-14">
           <section className="grid gap-4 sm:grid-cols-2">
             {facts.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex gap-3 rounded-2xl bg-brand-50 p-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-600 shadow-card"><Icon className="size-5" /></div>
+              <div key={label} className="flex items-center gap-4 rounded-[1.75rem] border border-line bg-white p-5">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700"><Icon className="size-5" /></div>
                 <div>
-                  <p className="text-xs text-slate-500">{label}</p>
-                  <p className="font-medium text-slate-900">{value}</p>
+                  <p className="text-sm text-slate-500">{label}</p>
+                  <p className="font-display text-lg leading-snug font-bold text-slate-900">{value}</p>
                 </div>
               </div>
             ))}
           </section>
           <section>
-            <h2 className="mb-3 text-xl font-bold">About this event</h2>
-            <p className="leading-relaxed whitespace-pre-line text-slate-600">{event.description}</p>
+            <h2 className="mb-5 text-3xl font-extrabold sm:text-4xl">About this event</h2>
+            <p className="text-lg leading-relaxed whitespace-pre-line">{event.description}</p>
           </section>
           <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
             <ClubLogo name={event.club.name} src={event.club.logo} category={event.club.category} size={56} />
             <div className="flex-1">
-              <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Organizer</p>
+              <p className="text-sm text-slate-500">Organiser</p>
               <p className="font-display font-semibold text-slate-900">{event.club.name}</p>
               {event.club.rep && (
                 <p className="mt-1 flex items-center gap-2 text-sm text-slate-500">
@@ -110,11 +116,11 @@ export default async function EventDetailsPage({ params }: P) {
         </div>
 
         <aside>
-          <div className="card sticky top-24 p-6">
+          <div className="card sticky top-28 p-7">
             <div className="mb-5 flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-xl bg-gold-50 text-gold-600"><Ticket className="size-5" /></div>
+              <div className="flex size-12 items-center justify-center rounded-full bg-gold-400 text-ink"><Ticket className="size-5" /></div>
               <div>
-                <p className="font-display font-semibold text-slate-900">Free registration</p>
+                <p className="font-display text-xl font-extrabold text-slate-900">Free registration</p>
                 <p className="text-sm text-slate-500">Closes {formatDateTime(event.registrationDeadline)}</p>
               </div>
             </div>

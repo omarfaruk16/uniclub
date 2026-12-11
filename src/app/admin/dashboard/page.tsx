@@ -75,7 +75,7 @@ export default async function AdminDashboard() {
 
       <div className="grid gap-4 sm:gap-5 xl:grid-cols-[1.6fr_1fr]">
         <Card title="Newest accounts" subtitle="Recently created users" actions={<CardLink href="/admin/users">Manage</CardLink>} bodyClassName="p-2 sm:p-3">
-          <div className="hidden overflow-x-auto md:block">
+          <div className="hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Newest accounts">
             <table className="table">
               <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Joined</th><th>Role</th></tr></thead>
               <tbody>

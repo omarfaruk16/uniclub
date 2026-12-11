@@ -67,6 +67,7 @@ export function ImageInput({
       <input
         ref={ref}
         type="file"
+        aria-label={label}
         name={name}
         accept={accept}
         className="sr-only"

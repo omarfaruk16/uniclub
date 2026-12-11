@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   /* Brand green (#176B50) from the outline, used for primary actions and highlights */
   --color-brand-50: #eef7f2;
@@ -24,19 +24,32 @@
   --color-gold-300: #f8ca63;
   --color-gold-400: #f5b942;
   --color-gold-500: #e09d1c;
-  --color-gold-600: #b97a12;
-  --color-gold-700: #8d5b10;
+  --color-gold-600: #8a5a0b;
+  --color-gold-700: #704808;
 
-  /* Neutral surfaces */
-  --color-canvas: #f4f5f7;     /* app background */
-  --color-line: #e8eaee;       /* hairline borders */
-  --color-ink: #111714;        /* near-black for active nav and dark surfaces */
-  --color-ink-2: #2a332f;
-  --color-mint: #e6f2ea;       /* auth / hero scene wall */
+  /* Surfaces: cream paper, near-black green ink, warm hairlines */
+  --color-canvas: #f6f4ee;
+  --color-paper: #f6f4ee;
+  --color-line: #e5e1d5;
+  --color-ink: #0b1712;
+  --color-ink-2: #16291f;
+  --color-mint: #dcebe0;
 
-  --shadow-card: 0 1px 2px rgb(16 24 20 / 0.04);
-  --shadow-lift: 0 12px 32px -12px rgb(16 24 20 / 0.18), 0 2px 6px rgb(16 24 20 / 0.05);
-  --shadow-float: 0 18px 40px -16px rgb(11 52 40 / 0.35);
+  /* Neutrals retuned from cool grey to warm ink, so every slate-* utility matches the paper */
+  --color-slate-50: #f8f6f1;
+  --color-slate-100: #efece3;
+  --color-slate-200: #e5e1d5;
+  --color-slate-300: #cfcabb;
+  --color-slate-400: #626b65;
+  --color-slate-500: #5a645f;
+  --color-slate-600: #47514b;
+  --color-slate-700: #2f3a34;
+  --color-slate-800: #1b2721;
+  --color-slate-900: #0b1712;
+
+  --shadow-card: none;
+  --shadow-lift: 0 24px 60px -24px rgb(11 23 18 / 0.28);
+  --shadow-float: 0 24px 50px -20px rgb(11 23 18 / 0.35);
 
   --animate-fade-in: fade-in 0.18s ease-out;
   --animate-slide-up: slide-up 0.22s ease-out;
@@ -52,10 +65,11 @@
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body {
-    @apply bg-white text-[15px] text-slate-600 antialiased;
+    @apply bg-paper text-[15px] text-slate-600 antialiased;
   }
-  h1, h2, h3, h4 { @apply font-display tracking-tight text-slate-900; }
-  ::selection { @apply bg-brand-100 text-brand-900; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-slate-900; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-gold-400 text-ink; }
   /* Let grid columns shrink so wide tables scroll inside their card instead of the page. */
   .grid > * { min-width: 0; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
@@ -69,36 +83,43 @@
   .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
 
   .btn {
-    @apply inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition duration-150
-      disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98];
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold whitespace-nowrap transition duration-200
+      disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2;
   }
-  .btn-sm { @apply h-8 rounded-lg px-3 text-xs; }
-  .btn-lg { @apply h-12 px-6 text-[15px]; }
-  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-600; }
-  .btn-dark { @apply bg-ink text-white hover:bg-ink-2 focus-visible:outline-ink; }
+  .btn-sm { @apply h-9 px-3.5 text-xs; }
+  .btn-lg { @apply h-13 px-7 text-base; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-800 focus-visible:outline-brand-600; }
+  .btn-dark { @apply bg-ink text-white hover:bg-brand-600 focus-visible:outline-ink; }
   .btn-gold { @apply bg-gold-400 text-ink hover:bg-gold-300 focus-visible:outline-gold-500; }
-  .btn-outline { @apply border border-line bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900; }
-  .btn-ghost { @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900; }
+  .btn-outline { @apply border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-white; }
+  .btn-ghost { @apply text-ink hover:bg-ink/5; }
   .btn-danger { @apply bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600; }
-  .btn-danger-outline { @apply border border-red-200 bg-white text-red-600 hover:bg-red-50; }
+  .btn-danger-outline { @apply border border-red-200 bg-white text-red-700 hover:border-red-600 hover:bg-red-600 hover:text-white; }
   .icon-btn {
-    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-slate-600 transition
-      hover:border-slate-300 hover:text-slate-900;
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink transition
+      hover:border-ink hover:bg-ink hover:text-white;
   }
 
-  .card { @apply rounded-2xl border border-line bg-white; }
-  .card-hover { @apply transition duration-200 hover:border-slate-300 hover:shadow-lift; }
+  .card { @apply rounded-[1.75rem] border border-line bg-white; }
+  .card-hover { @apply transition duration-300 hover:border-ink/40; }
 
-  .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+  .kicker { @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-slate-500 uppercase; }
+  .kicker::before { content: ""; @apply size-1.5 shrink-0 rounded-full bg-gold-500; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold text-slate-800; }
   .input {
-    @apply block h-11 w-full rounded-xl border border-line bg-white px-3.5 text-base text-slate-900
-      placeholder:text-slate-400 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none
+    @apply block h-12 w-full rounded-2xl border border-ink/10 bg-ink/[0.04] px-4 text-base text-slate-900
+      placeholder:text-slate-400 transition hover:bg-ink/[0.06] focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-600/15 focus:outline-none
       disabled:bg-slate-50 disabled:text-slate-500 aria-invalid:border-red-400 aria-invalid:focus:ring-red-100 sm:text-sm;
   }
-  textarea.input { @apply h-auto py-2.5; }
+  textarea.input { @apply h-auto py-3; }
+  /* inside white panels fields stay filled; directly on the paper they turn white */
+  .on-paper .input { @apply border-line bg-white; }
+  select.input { @apply appearance-none bg-no-repeat pr-11; background-position: right 1rem center; background-size: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230b1712' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 4.2 6 8l4-3.8'/%3E%3C/svg%3E"); }
   .hint { @apply mt-1 text-xs text-slate-500; }
 
-  .table-wrap { @apply overflow-x-auto rounded-2xl border border-line bg-white p-2; }
+  .table-wrap { @apply overflow-x-auto rounded-[1.75rem] border border-line bg-white p-2; }
   .table { @apply w-full min-w-[640px] border-separate border-spacing-0 text-left text-sm; }
   .table thead th { @apply bg-slate-50 px-4 py-3 text-xs font-medium whitespace-nowrap text-slate-500 first:rounded-l-xl last:rounded-r-xl; }
   .table tbody td { @apply border-b border-line px-4 py-3.5 align-middle text-slate-700; }
@@ -110,12 +131,8 @@
     .table thead th:first-child { @apply bg-slate-50; }
   }
 
-  /* Sign-in pages use pill-shaped fields */
-  .auth .input { @apply h-12 rounded-full px-5; }
-  .auth textarea.input { @apply rounded-2xl; }
-  .auth .btn-lg { @apply rounded-full; }
-  .auth h1 { @apply text-center text-[2rem] leading-tight font-bold sm:text-[2.4rem]; }
-  .auth h1 + p { @apply text-center; }
+  .auth h1 { @apply text-5xl leading-[0.98] font-extrabold sm:text-6xl; }
+  .auth h1 + p { @apply mt-4 text-lg; }
 
   .prose-body { @apply space-y-4 leading-relaxed text-slate-600; }
 
@@ -129,3 +146,60 @@
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
 }
+
+/* ==========================================================================
+   Signature pieces
+   ========================================================================== */
+/* The U from the logo, hung from the top of the page with its gold dot beside it */
+.u-shape { border-bottom-left-radius: 999px; border-bottom-right-radius: 999px; overflow: hidden; }
+
+/* Ticket: a torn-off stub. The notches are circles of page colour cut into the card's edges. */
+.ticket-tear { position: relative; border-top: 2px dashed var(--color-line); }
+.ticket-tear::before, .ticket-tear::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 999px; background: var(--color-paper); border: 1px solid var(--color-line); }
+.ticket-tear::before { left: -13px; } .ticket-tear::after { right: -13px; }
+
+/* Arrow button: label slides, arrow turns */
+.arrow-btn { display: inline-flex; align-items: center; gap: .75rem; border-radius: 999px; padding: .45rem .45rem .45rem 1.4rem; font-weight: 700; font-size: .95rem; line-height: 1; white-space: nowrap; max-width: 100%; transition: background-color .3s, color .3s, border-color .3s; }
+.arrow-btn__label { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.arrow-btn__ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 999px; transition: background-color .3s, color .3s; }
+.arrow-btn__ico svg { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.arrow-btn:hover .arrow-btn__label { transform: translateX(.2rem); }
+.arrow-btn:hover .arrow-btn__ico svg { transform: rotate(45deg); }
+.arrow-btn--green { background: var(--color-brand-600); color: #fff; } .arrow-btn--green .arrow-btn__ico { background: var(--color-gold-400); color: var(--color-ink); } .arrow-btn--green:hover { background: var(--color-brand-800); }
+.arrow-btn--dark { background: var(--color-ink); color: #fff; } .arrow-btn--dark .arrow-btn__ico { background: #fff; color: var(--color-ink); } .arrow-btn--dark:hover { background: var(--color-brand-600); }
+.arrow-btn--light { background: #fff; color: var(--color-ink); } .arrow-btn--light .arrow-btn__ico { background: var(--color-ink); color: #fff; } .arrow-btn--light:hover .arrow-btn__ico { background: var(--color-brand-600); }
+.arrow-btn--outline { border: 1px solid rgb(11 23 18 / .22); color: var(--color-ink); } .arrow-btn--outline .arrow-btn__ico { background: rgb(11 23 18 / .08); } .arrow-btn--outline:hover { border-color: var(--color-ink); background: #fff; }
+
+/* Round arrow on cards */
+.card-arrow { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 999px; border: 1px solid rgb(11 23 18 / .16); transition: transform .3s, background-color .3s, color .3s, border-color .3s; }
+.group:hover .card-arrow, .group:focus-visible .card-arrow { transform: rotate(45deg); background: var(--color-brand-600); border-color: var(--color-brand-600); color: #fff; }
+
+/* Rotating headline word */
+@keyframes rot-in { from { opacity: 0; filter: blur(10px); transform: translateY(.35em); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes rot-out { from { opacity: 1; filter: blur(0); transform: none; } to { opacity: 0; filter: blur(10px); transform: translateY(-.35em); } }
+.rotator-in { animation: rot-in .5s cubic-bezier(.2,.7,.2,1) both; }
+.rotator-out { animation: rot-out .38s ease-in both; }
+
+/* Expanding cards: hover or focus widens one; on phones they stack, all open */
+.xcards { display: flex; gap: .75rem; height: 28rem; list-style: none; }
+.xcard { flex: 1 1 0; min-width: 0; transition: flex-grow .7s cubic-bezier(.2,.7,.2,1); }
+.xcard__v { display: block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.xcard__open { display: none; }
+.xcards:hover .xcard:hover, .xcards .xcard:focus-within, .xcards:not(:hover):not(:focus-within) .xcard:first-child { flex-grow: 3.2; }
+.xcards:hover .xcard:hover .xcard__v, .xcards .xcard:focus-within .xcard__v, .xcards:not(:hover):not(:focus-within) .xcard:first-child .xcard__v { display: none; }
+.xcards:hover .xcard:hover .xcard__open, .xcards .xcard:focus-within .xcard__open, .xcards:not(:hover):not(:focus-within) .xcard:first-child .xcard__open { display: block; animation: fade-in .4s .15s both; }
+@media (max-width: 767px) { .xcards { flex-direction: column; height: auto; } .xcard { flex: none; min-height: 15rem; } .xcard__v { display: none; } .xcard__open { display: block; } }
+
+/* Marquee of club names */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 45s linear infinite; }
+.fade-x { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+/* Full-screen phone menu */
+@keyframes menu-in { from { clip-path: circle(0% at calc(100% - 3rem) 2.5rem); } to { clip-path: circle(150% at calc(100% - 3rem) 2.5rem); } }
+.reveal-menu { animation: menu-in .55s cubic-bezier(.7,0,.2,1) both; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+.footer-wordmark { font-size: clamp(5rem, 24vw, 22rem); line-height: .78; margin-bottom: -.1em; background: linear-gradient(180deg, rgb(23 107 80 / .26), rgb(23 107 80 / .05)); -webkit-background-clip: text; background-clip: text; color: transparent; }

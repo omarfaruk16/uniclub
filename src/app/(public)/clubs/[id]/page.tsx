@@ -8,7 +8,8 @@ import { flag, getSettings } from "@/lib/settings";
 import { ACTIVE_REGS, participation } from "@/lib/queries";
 import { AnnouncementCard, EventCard } from "@/components/cards";
 import { JoinClubButton } from "@/components/participation";
-import { Avatar, ClubLogo, Cover } from "@/components/visuals";
+import { Avatar, ClubLogo } from "@/components/visuals";
+import { HangingU } from "@/components/blocks";
 import { Badge, EmptyState, StatusBadge } from "@/components/ui";
 import { formatDate } from "@/lib/utils";
 
@@ -53,54 +54,58 @@ export default async function ClubDetailsPage({ params }: P) {
 
   return (
     <>
-      <Cover kind="club" src={club.cover} seed={club.name} category={club.category} className="h-56 sm:h-72" iconSize="size-28">
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/30 to-transparent" />
-        <div className="container-page relative flex h-full flex-col justify-between py-5">
-          <Link href="/clubs" className="inline-flex items-center gap-1 self-start rounded-lg bg-white/15 px-3 py-1.5 text-sm text-white backdrop-blur hover:bg-white/25">
-            <ChevronLeft className="size-4" /> All clubs
-          </Link>
-        </div>
-      </Cover>
-
-      <div className="container-page">
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-          <ClubLogo name={club.name} src={club.logo} category={club.category} size={120} className="-mt-16 shadow-lift ring-4 ring-white" />
-          <div className="flex-1 sm:pt-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="green">{club.category}</Badge>
-              {club.status !== "APPROVED" && <StatusBadge status={club.status} />}
+      <section className="relative overflow-hidden bg-ink text-white">
+        {club.cover ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={club.cover} alt="" className="absolute inset-0 size-full object-cover" /><div className="absolute inset-0 bg-ink/75" />
+          </>
+        ) : (
+          <HangingU className="right-[8%] hidden h-[74%] w-60 lg:block xl:w-72" />
+        )}
+        <div className="container-page relative pt-32 pb-12 sm:pt-40 sm:pb-16">
+          <Link href="/clubs" className="inline-flex items-center gap-1 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline"><ChevronLeft className="size-4" /> All clubs</Link>
+          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-8">
+            <ClubLogo name={club.name} src={club.logo} category={club.category} size={128} className="ring-4 ring-white" />
+            <div className="min-w-0 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-gold-400 text-ink">{club.category}</Badge>
+                {club.status !== "APPROVED" && <StatusBadge status={club.status} />}
+              </div>
+              <h1 className="mt-4 text-5xl leading-[0.96] font-extrabold text-white sm:text-7xl">{club.name}</h1>
             </div>
-            <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{club.name}</h1>
-            <p className="mt-1 text-slate-500">{club.shortDescription}</p>
           </div>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{club.shortDescription}</p>
           {user?.role !== "ADMIN" && (
-          <div className="self-start rounded-2xl bg-ink p-2.5 sm:mt-4">
-            <JoinClubButton
-              clubId={club.id}
-              clubName={club.name}
-              status={mine.memberships.get(club.id)}
-              viewer={viewer}
-              isRep={isRep}
-              approvalRequired={flag(settings.membershipApproval)}
-              nextPath={`/clubs/${club.slug}`}
-            />
-          </div>
+            <div className="mt-8 flex">
+              <JoinClubButton
+                clubId={club.id}
+                clubName={club.name}
+                status={mine.memberships.get(club.id)}
+                viewer={viewer}
+                isRep={isRep}
+                approvalRequired={flag(settings.membershipApproval)}
+                nextPath={`/clubs/${club.slug}`}
+              />
+            </div>
           )}
         </div>
+      </section>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
-          <div className="space-y-10">
+      <div className="container-page">
+        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_360px]">
+          <div className="space-y-16">
             <section>
-              <h2 className="mb-3 text-xl font-bold">About the club</h2>
-              <p className="leading-relaxed whitespace-pre-line text-slate-600">{club.description}</p>
+              <h2 className="mb-5 text-3xl font-extrabold sm:text-4xl">About the club</h2>
+              <p className="text-lg leading-relaxed whitespace-pre-line">{club.description}</p>
             </section>
 
             {objectives.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-bold">Our objectives</h2>
+                <h2 className="mb-6 text-3xl font-extrabold sm:text-4xl">Our objectives</h2>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {objectives.map((o) => (
-                    <li key={o} className="flex gap-3 rounded-xl bg-brand-50 p-4 text-sm text-slate-700">
+                    <li key={o} className="flex gap-3.5 rounded-[1.75rem] border border-line bg-white p-5">
                       <CheckCircle2 className="size-5 shrink-0 text-brand-600" /> {o}
                     </li>
                   ))}
@@ -109,7 +114,7 @@ export default async function ClubDetailsPage({ params }: P) {
             )}
 
             <section>
-              <h2 className="mb-4 text-xl font-bold">Upcoming events</h2>
+              <h2 className="mb-6 text-3xl font-extrabold sm:text-4xl">Upcoming events</h2>
               {upcoming.length ? (
                 <div className="grid gap-6 sm:grid-cols-2">
                   {upcoming.map((e) => (
@@ -123,7 +128,7 @@ export default async function ClubDetailsPage({ params }: P) {
 
             {announcements.length > 0 && (
               <section>
-                <h2 className="mb-4 text-xl font-bold">Club notices</h2>
+                <h2 className="mb-6 text-3xl font-extrabold sm:text-4xl">Club notices</h2>
                 <div className="grid gap-4">
                   {announcements.map((a) => <AnnouncementCard key={a.id} a={a} compact />)}
                 </div>
@@ -142,15 +147,15 @@ export default async function ClubDetailsPage({ params }: P) {
                 return (
                   <div key={l as string}>
                     <I className="mx-auto mb-1 size-5 text-brand-500" />
-                    <p className="font-display text-lg font-bold text-slate-900">{n as React.ReactNode}</p>
+                    <p className="font-display text-3xl font-extrabold text-slate-900">{n as React.ReactNode}</p>
                     <p className="text-xs text-slate-500">{l as string}</p>
                   </div>
                 );
               })}
             </div>
 
-            <div className="card p-5">
-              <h3 className="mb-4 text-sm font-semibold tracking-wide text-slate-500 uppercase">Club representative</h3>
+            <div className="card p-6">
+              <h3 className="mb-4 text-xl font-extrabold">Club representative</h3>
               {club.rep ? (
                 <div className="flex items-center gap-3">
                   <Avatar name={club.rep.name} src={club.rep.avatar} size={52} />
@@ -173,8 +178,8 @@ export default async function ClubDetailsPage({ params }: P) {
             </div>
 
             {members.length > 0 && (
-              <div className="card p-5">
-                <h3 className="mb-4 text-sm font-semibold tracking-wide text-slate-500 uppercase">Members</h3>
+              <div className="card p-6">
+                <h3 className="mb-4 text-xl font-extrabold">Members</h3>
                 <div className="flex -space-x-2">
                   {members.map((m) => <Avatar key={m.id} name={m.user.name} src={m.user.avatar} size={38} />)}
                   {club._count.memberships > members.length && (
@@ -187,8 +192,8 @@ export default async function ClubDetailsPage({ params }: P) {
             )}
 
             {past.length > 0 && (
-              <div className="card p-5">
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-slate-500 uppercase">Past events</h3>
+              <div className="card p-6">
+                <h3 className="mb-4 text-xl font-extrabold">Past events</h3>
                 <ul className="space-y-3">
                   {past.map((e) => (
                     <li key={e.id}>
@@ -201,7 +206,7 @@ export default async function ClubDetailsPage({ params }: P) {
             )}
 
             {!user && (
-              <div className="rounded-2xl bg-gold-50 p-5 text-sm text-gold-700 ring-1 ring-gold-200">
+              <div className="rounded-[1.75rem] bg-gold-400 p-6 text-ink">
                 <Megaphone className="mb-2 size-5" />
                 <Link href={`/login?next=/clubs/${club.slug}`} className="font-semibold underline">Sign in</Link> to join {club.name} and get notified about its events.
               </div>

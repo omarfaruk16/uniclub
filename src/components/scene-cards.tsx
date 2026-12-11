@@ -30,15 +30,15 @@ export function NextEventCard({ data, className }: { data: Data; className?: str
   if (!data.next) return null;
   const e = data.next;
   return (
-    <div className={`w-64 rounded-2xl bg-white/95 p-3.5 shadow-float ring-1 ring-black/5 backdrop-blur ${className ?? ""}`}>
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500"><CalendarDays className="size-3.5 text-brand-600" /> Next on campus</p>
+    <div className={`w-80 rounded-[1.75rem] bg-white p-5 shadow-float ${className ?? ""}`}>
+      <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-600"><CalendarDays className="size-3.5 text-brand-600" /> Next on campus</p>
       <div className="mt-2 flex items-center gap-3">
-        <span className="flex size-11 shrink-0 flex-col items-center justify-center rounded-xl bg-brand-600 leading-none text-white">
-          <span className="text-[9px] font-semibold uppercase opacity-80">{formatMonth(e.startAt)}</span>
-          <span className="mt-0.5 text-base font-bold">{formatDay(e.startAt)}</span>
+        <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-brand-600 leading-none text-white">
+          <span className="text-xs font-bold">{formatMonth(e.startAt)}</span>
+          <span className="mt-0.5 font-display text-2xl font-extrabold">{formatDay(e.startAt)}</span>
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-slate-900">{e.title}</p>
+          <p className="truncate font-display text-lg font-extrabold text-slate-900">{e.title}</p>
           <p className="truncate text-xs text-slate-500">{formatWeekday(e.startAt)}, {formatTime(e.startAt)} · {e.club.name}</p>
         </div>
       </div>

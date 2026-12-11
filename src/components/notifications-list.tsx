@@ -55,7 +55,7 @@ export async function NotificationsList({ userId, basePath, page, filter }: { us
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start gap-2">
                     <p className={cn("text-sm text-slate-900", !n.read && "font-semibold")}>{n.title}</p>
-                    {!n.read && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-gold-400" aria-label="Unread" />}
+                    {!n.read && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-gold-400" role="img" aria-label="Unread" />}
                   </div>
                   <p className="mt-0.5 text-sm text-slate-500">{n.body}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">

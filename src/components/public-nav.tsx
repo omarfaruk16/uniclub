@@ -27,92 +27,104 @@ export function PublicNav({ user, siteName }: { user: NavUser; siteName: string 
     setMenu(false);
   }, [pathname]);
 
+  // The open phone menu covers the page: stop it scrolling behind, and let Esc close it.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [open]);
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label={`${siteName} home`}>
-          <Logo name={siteName} />
-        </Link>
+    <header className="sticky top-0 z-50 h-0">
+      <div className="container-page absolute inset-x-0 top-3 sm:top-4">
+        <div className="flex h-16 items-center justify-between gap-3 rounded-full border border-line bg-white/95 pr-2 pl-5 shadow-[0_16px_40px_-24px_rgb(11_23_18/0.35)] backdrop-blur-md">
+          <Link href="/" aria-label={`${siteName} home`}><Logo name={siteName} /></Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-line bg-slate-50/70 p-1 md:flex" aria-label="Main">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={cn(
-                "rounded-full px-4 py-1.5 text-sm font-medium transition",
-                isActive(l.href) ? "bg-ink text-white" : "text-slate-600 hover:text-slate-900",
-              )}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-2 md:flex">
-          {user ? (
-            <div className="relative">
-              <button onClick={() => setMenu((m) => !m)} className="flex items-center gap-2 rounded-full border border-line py-1 pr-3 pl-1 hover:border-slate-300" aria-expanded={menu} aria-haspopup="menu">
-                <Avatar name={user.name} src={user.avatar} size={30} />
-                <span className="max-w-32 truncate text-sm font-medium text-slate-700">{user.name.replace(/^(dr|mr|mrs|ms|prof)\.?\s+/i, "").split(" ")[0]}</span>
-              </button>
-              {menu && (
-                <div role="menu" className="absolute right-0 mt-2 w-56 animate-fade-in rounded-xl border border-slate-100 bg-white p-1.5 shadow-lift">
-                  <Link href={user.home} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100" role="menuitem">
-                    <LayoutDashboard className="size-4" /> Dashboard
-                  </Link>
-                  {user.role === "REP" && (
-                    <Link href="/student/dashboard" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100" role="menuitem">
-                      <LayoutDashboard className="size-4" /> Student dashboard
-                    </Link>
-                  )}
-                  <form action={logoutAction}>
-                    <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50" role="menuitem">
-                      <LogOut className="size-4" /> Sign out
-                    </button>
-                  </form>
-                </div>
-              )}
-            </div>
-          ) : (
-            <>
-              <Link href="/login" className="btn btn-ghost rounded-full">Log in</Link>
-              <Link href="/register" className="btn btn-primary rounded-full">Register</Link>
-            </>
-          )}
-        </div>
-
-        <button className="icon-btn md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="animate-fade-in border-t border-slate-100 bg-white md:hidden">
-          <nav className="container-page flex flex-col gap-1 py-3" aria-label="Mobile">
+          <nav className="hidden items-center lg:flex" aria-label="Main">
             {LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className={cn("rounded-xl px-4 py-3 text-[15px] font-medium", isActive(l.href) ? "bg-ink text-white" : "text-slate-700 hover:bg-slate-50")}>
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={cn("rounded-full px-4 py-2 text-sm font-semibold transition", isActive(l.href) ? "bg-ink text-white" : "text-slate-600 hover:bg-ink/5 hover:text-ink")}
+              >
                 {l.label}
               </Link>
             ))}
-            <div className="mt-2 flex gap-2 border-t border-slate-100 pt-3">
-              {user ? (
-                <>
-                  <Link href={user.home} className="btn btn-primary flex-1">Dashboard</Link>
-                  <form action={logoutAction} className="flex-1">
-                    <button className="btn btn-outline w-full">Sign out</button>
-                  </form>
-                </>
-              ) : (
-                <>
-                  <Link href="/login" className="btn btn-outline flex-1">Log in</Link>
-                  <Link href="/register" className="btn btn-primary flex-1">Register</Link>
-                </>
-              )}
-            </div>
           </nav>
+
+          <div className="flex items-center gap-2">
+            {user ? (
+              <div className="relative hidden lg:block">
+                <button onClick={() => setMenu((m) => !m)} className="flex h-12 items-center gap-2.5 rounded-full bg-ink/5 pr-5 pl-1.5 transition hover:bg-ink/10" aria-expanded={menu} aria-haspopup="menu">
+                  <Avatar name={user.name} src={user.avatar} size={36} className="ring-0" />
+                  <span className="max-w-32 truncate text-sm font-bold text-ink">{user.name.replace(/^(dr|mr|mrs|ms|prof)\.?\s+/i, "").split(" ")[0]}</span>
+                </button>
+                {menu && (
+                  <div role="menu" className="absolute right-0 mt-3 w-60 animate-fade-in rounded-[1.5rem] border border-line bg-white p-2 shadow-lift">
+                    <Link href={user.home} className="flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold text-ink hover:bg-paper" role="menuitem">
+                      <LayoutDashboard className="size-4" /> Dashboard
+                    </Link>
+                    {user.role === "REP" && (
+                      <Link href="/student/dashboard" className="flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold text-ink hover:bg-paper" role="menuitem">
+                        <LayoutDashboard className="size-4" /> Student dashboard
+                      </Link>
+                    )}
+                    <form action={logoutAction}>
+                      <button className="flex w-full items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold text-red-700 hover:bg-red-50" role="menuitem">
+                        <LogOut className="size-4" /> Sign out
+                      </button>
+                    </form>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <Link href="/login" className="btn btn-ghost hidden lg:inline-flex">Log in</Link>
+                <Link href="/register" className="btn btn-primary h-12 max-[380px]:hidden">Register</Link>
+              </>
+            )}
+            {user && <Link href={user.home} className="btn btn-primary h-12 max-[380px]:hidden lg:hidden">Dashboard</Link>}
+            <button className="inline-flex size-12 items-center justify-center rounded-full bg-ink/5 text-ink transition hover:bg-ink hover:text-white lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
+              <Menu className="size-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {open && (
+        <div role="dialog" aria-modal="true" aria-label="Menu" className="reveal-menu fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink text-white lg:hidden">
+          <div className="container-page flex items-center justify-between py-6">
+            <Logo name={siteName} light />
+            <button autoFocus onClick={() => setOpen(false)} className="inline-flex h-12 items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-bold hover:bg-white hover:text-ink"><X className="size-4" /> Close</button>
+          </div>
+          <nav className="container-page flex-1 pt-4" aria-label="Mobile">
+            <ul className="divide-y divide-white/10 border-y border-white/10">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} onClick={() => setOpen(false)} aria-current={isActive(l.href) ? "page" : undefined} className={cn("block py-4 font-display text-4xl font-extrabold tracking-tight transition hover:text-gold-400", isActive(l.href) && "text-gold-400")}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="container-page flex flex-wrap gap-3 py-8">
+            {user ? (
+              <>
+                <Link href={user.home} className="btn btn-gold btn-lg flex-1">Dashboard</Link>
+                <form action={logoutAction} className="flex-1"><button className="btn btn-lg w-full bg-white/10 text-white hover:bg-white/20">Sign out</button></form>
+              </>
+            ) : (
+              <>
+                <Link href="/register" onClick={() => setOpen(false)} className="btn btn-gold btn-lg flex-1">Register</Link>
+                <Link href="/login" onClick={() => setOpen(false)} className="btn btn-lg flex-1 bg-white/10 text-white hover:bg-white/20">Log in</Link>
+              </>
+            )}
+          </div>
         </div>
       )}
     </header>

@@ -35,23 +35,18 @@ export function Cover({
 }) {
   const media = useMedia();
   const src = own || (kind === "club" ? media.defaultClubCover : media.defaultEventBanner) || null;
-  const [a, b] = paletteFor(seed);
+  const [a] = paletteFor(seed);
   const Icon = categoryIcon(category ?? "");
   return (
-    <div className={cn("relative overflow-hidden", className)} style={src ? undefined : { background: `linear-gradient(135deg, ${a} 0%, ${b} 100%)` }}>
+    <div className={cn("relative overflow-hidden", className)} style={src ? undefined : { background: a }}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" className="absolute inset-0 size-full object-cover" />
       ) : (
         <>
-          <div className="pattern-grid absolute inset-0" />
-          <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-10 -bottom-16 size-56 text-white/15">
-            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="2" />
-            <circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" strokeWidth="2" />
-            <circle cx="100" cy="100" r="36" fill="currentColor" />
-          </svg>
-          <span className="absolute top-4 left-4 h-1.5 w-10 rounded-full bg-gold-400/80" />
-          <Icon className={cn("absolute right-6 bottom-5 text-white/40", iconSize)} />
+          <span aria-hidden className="u-shape absolute -top-px right-[9%] h-[86%] w-[42%] max-w-44 bg-white/10" />
+          <span aria-hidden className="absolute right-[calc(9%+min(42%,11rem))] bottom-[16%] size-4 rounded-full bg-gold-400" />
+          <Icon className={cn("absolute top-[38%] right-[calc(9%+min(21%,5.5rem))] translate-x-1/2 -translate-y-1/2 text-white", iconSize)} strokeWidth={1.5} />
         </>
       )}
       {children}
@@ -65,9 +60,9 @@ export function Logo({ name = "UniQue", light = false, compact = false }: { name
     <span className="inline-flex items-center gap-2.5">
       {logo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={logo} alt="" className="size-9 shrink-0 rounded-[11px] object-contain" />
+        <img src={logo} alt="" className="size-9 shrink-0 rounded-xl object-contain" />
       ) : (
-      <span className="relative flex size-9 items-center justify-center rounded-[11px] bg-brand-600">
+      <span className="relative flex size-9 items-center justify-center rounded-xl bg-brand-600 ring-1 ring-white/15">
         <svg viewBox="0 0 32 32" className="size-[22px]" aria-hidden>
           <path d="M9 7v9.5a7 7 0 0 0 14 0V7" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" />
           <circle cx="23" cy="25.5" r="3" fill="#F5B942" />
@@ -75,7 +70,7 @@ export function Logo({ name = "UniQue", light = false, compact = false }: { name
       </span>
       )}
       {!compact && (
-        <span className={cn("font-display text-[1.3rem] font-bold tracking-tight", light ? "text-white" : "text-ink")}>
+        <span className={cn("font-display text-[1.45rem] font-extrabold tracking-tight", light ? "text-white" : "text-ink")}>
           {name}
         </span>
       )}

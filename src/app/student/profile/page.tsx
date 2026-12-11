@@ -21,7 +21,7 @@ export default async function ProfilePage() {
       <PageHeader title="My Profile" description="Your personal information and account security." />
       <div className="grid gap-6 xl:grid-cols-[320px_1fr]">
         <div className="card h-fit overflow-hidden text-center">
-          <div className="h-20 bg-gradient-to-r from-brand-600 to-brand-800" />
+          <div className="h-20 bg-brand-600" />
           <div className="-mt-12 px-6 pb-6">
             <Avatar name={user.name} src={user.avatar} size={96} className="mx-auto ring-4" />
             <h2 className="mt-3 text-lg font-semibold">{user.name}</h2>

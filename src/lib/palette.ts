@@ -8,7 +8,7 @@ const PALETTE: [string, string][] = [
   ["#176B50", "#0B3328"],
   ["#258660", "#0F4534"],
   ["#1F6F8B", "#0E3B4D"],
-  ["#B97A12", "#7A4E0C"],
+  ["#8F5C0A", "#7A4E0C"],
   ["#5B4B9A", "#2E2556"],
   ["#A2452F", "#5E2117"],
   ["#2E7D6B", "#123F36"],
@@ -23,7 +23,7 @@ export function hash(s: string) {
 
 export const paletteFor = (seed: string) => PALETTE[hash(seed) % PALETTE.length]!;
 
-const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const ICONS: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   Technology: Cpu,
   Cultural: Music,
   Sports: Dumbbell,

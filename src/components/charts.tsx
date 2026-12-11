@@ -44,13 +44,12 @@ export function ColumnChart({
               <div key={d.label} tabIndex={0} className="group relative flex h-full flex-1 items-end justify-center outline-none">
                 <div
                   className={cn(
-                    "relative w-full max-w-14 rounded-t-lg transition-opacity",
+                    "relative w-full max-w-14 rounded-t-xl transition-opacity",
                     color,
                     isPeak ? "opacity-100" : "opacity-[0.16] group-hover:opacity-40 group-focus:opacity-40",
                   )}
                   style={{ height: `${pct}%` }}
                 >
-                  {isPeak && <span className="absolute inset-x-0 bottom-0 h-1/2 rounded-b-none bg-gradient-to-t from-white/45 to-transparent" />}
                   {isPeak && <span className="absolute top-0 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-ink shadow" />}
                 </div>
                 <div
@@ -113,14 +112,14 @@ export function Donut({ data, centerLabel }: { data: { label: string; value: num
     })
     .join(", ");
   return (
-    <div className="flex flex-col items-center gap-6 sm:flex-row">
+    <div className="flex flex-wrap items-center justify-center gap-6">
       <div className="relative size-36 shrink-0 rounded-full sm:size-40" style={{ background: total ? `conic-gradient(${stops})` : "#eef0f3" }} role="img" aria-label={data.map((d) => `${d.label}: ${d.value}`).join(", ")}>
         <div className="absolute inset-[18px] flex flex-col items-center justify-center rounded-full bg-white">
           <span className="font-display text-2xl font-bold text-slate-900">{total}</span>
           {centerLabel && <span className="text-xs text-slate-500">{centerLabel}</span>}
         </div>
       </div>
-      <ul className="w-full space-y-2.5 text-sm">
+      <ul className="min-w-44 flex-1 space-y-2.5 text-sm">
         {data.map((d, i) => (
           <li key={d.label} className="flex items-center gap-2.5">
             <span className="size-2.5 shrink-0 rounded-[4px]" style={{ background: DONUT_COLORS[i % DONUT_COLORS.length] }} />

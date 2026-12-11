@@ -18,7 +18,7 @@ export function LoginForm({ next, demo }: { next: string; demo: boolean }) {
   const password = useRef<HTMLInputElement>(null);
 
   return (
-    <ActionForm action={loginAction} showToast={false} className="space-y-5">
+    <ActionForm action={loginAction} showToast={false} className="on-paper space-y-5">
       <FormMessage />
       <input type="hidden" name="next" value={next} />
       <div>
@@ -55,7 +55,7 @@ export function LoginForm({ next, demo }: { next: string; demo: boolean }) {
                   if (email.current) email.current.value = e;
                   if (password.current) password.current.value = p;
                 }}
-                className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-brand-50 text-xs font-semibold text-brand-700 transition hover:bg-brand-100"
+                className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-ink/20 text-sm font-semibold text-ink transition hover:border-ink hover:bg-white"
               >
                 <Icon className="size-4" /> {label}
               </button>
